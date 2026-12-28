@@ -1026,6 +1026,27 @@ typedef struct
 		FrozenTransactionId : HeapTupleHeaderGetRawXmin(tup) \
 )
 
+/*
+ * HeapTupleHeaderXminFrozen - tuple's Xmin is frozen (hint bit set)
+ *
+ * KES V8 (PG12 profile): the combined HEAP_XMIN_FROZEN hint bit (0x0300)
+ * is stored directly in t_infomask.
+ * KES V9 (PG14 profile, PG13+ layout): "frozen" is represented by both
+ * HEAP_XMIN_COMMITTED and HEAP_XMIN_INVALID being set at the same time.
+ */
+#if PG_VERSION_NUM >= 13
+#define HeapTupleHeaderXminFrozen(tup) \
+( \
+	((tup)->t_infomask & (HEAP_XMIN_COMMITTED|HEAP_XMIN_INVALID)) == \
+		HEAP_XMIN_FROZEN \
+)
+#else
+#define HeapTupleHeaderXminFrozen(tup) \
+( \
+	((tup)->t_infomask & HEAP_XMIN_FROZEN) != 0 \
+)
+#endif
+
 #define HeapTupleHeaderXminCommitted(tup) \
 ( \
 	((tup)->t_infomask & HEAP_XMIN_COMMITTED) != 0 \

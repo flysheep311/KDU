@@ -3743,7 +3743,15 @@ void INFO(char *latter){
 bool HeapTupleSatisfiesVisibility(HeapTupleHeader tuple)
 {
     TransactionId xmax = HeapTupleHeaderGetRawXmax(tuple);
-    TransactionId xmin = HeapTupleHeaderGetRawXmin(tuple);
+
+	/*
+	 * Frozen tuples (HEAP_XMIN_FROZEN hint bits set) are visible to everyone.
+	 * On the PG12 profile (KES V8) HEAP_XMIN_COMMITTED and HEAP_XMIN_INVALID
+	 * are mutually exclusive, so the committed-only check below would wrongly
+	 * reject frozen system-catalog tuples; therefore check frozen first.
+	 */
+	if (HeapTupleHeaderXminFrozen(tuple))
+		return true;
 
 	if (!HeapTupleHeaderXminCommitted(tuple))
 	{
