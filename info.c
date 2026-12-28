@@ -79,7 +79,7 @@ void printUsage()
     printf("%s  set <schema>;                           │ 指定当前模式（例: set recovery;）%s\n",COLOR_helpSwitch,C_RESET);
     printf("%s  ----------------------------------------.--------------------------------%s\n\n",COLOR_helpSwitch,C_RESET);
 
-    printf("%s  **元数据展示**\n",COLOR_helpShow,C_RESET);
+    printf("%s  **元数据展示**%s\n",COLOR_helpShow,C_RESET);
     printf("%s  \\l;                                     │ 列出所有数据库%s\n",COLOR_helpShow,C_RESET);
     printf("%s  \\dn;                                    │ 列出当前数据库所有模式%s\n",COLOR_helpShow,C_RESET);
     printf("%s  \\dt;                                    │ 列出当前模式下的所有表%s\n",COLOR_helpShow,C_RESET);
@@ -272,7 +272,7 @@ void infoUnlodResult(char *tabname,char *oidpath,int nPages,int nTotal,int nItem
     printf("%s 表 %s(%s)%s\n", COLOR_UNLOAD,tabname,oidpath,C_RESET);
     printf("%s ● 数据页: %-10d     ● 共计 %d 行%s\n", COLOR_UNLOAD,nPages,nTotal,C_RESET);
     printf("%s ● 成功: %s%-10d%s   ● 失败: %s%d%s%s\n", COLOR_UNLOAD,COLOR_SUCC,nItemsSucc,C_RESET,COLOR_ERROR,nItemsErr,C_RESET, C_RESET);
-    printf("%s ● 文件路径: %s\n", COLOR_UNLOAD,csvpath, C_RESET);
+    printf("%s ● 文件路径: %s%s\n", COLOR_UNLOAD,csvpath, C_RESET);
     printf("%s└─────────────────────────────────────────────────────────┘%s\n", COLOR_UNLOAD, C_RESET);
     #else
     printf("\n%s▌ Parse Complete%s\n", C_BLUE2, C_RESET);
@@ -541,7 +541,7 @@ void infoRestoreResult(char *tabname,int nTotal,int nItemsSucc,int nItemsErr,int
         printf("%s ● 成功: %s%-10d%s ● 失败: %s%d%s%s\n", COLOR_UNLOAD,COLOR_SUCC,nItemsSucc,C_RESET,COLOR_ERROR,nItemsErr,C_RESET, C_RESET);
     else if (resTyp_there == UPDATEtyp)
         printf("%s ● 成功: %s%-10d%s ● update前后值不变: %s%d%s ● 失败: %s%d%s%s\n", COLOR_UNLOAD,COLOR_SUCC,nItemsSucc,C_RESET,COLOR_SUCC,FPIUpdateSame,C_RESET,COLOR_ERROR,nItemsErr,C_RESET, C_RESET);
-    printf("%s ● 文件路径: %s\n", COLOR_UNLOAD,csvpath, C_RESET);
+    printf("%s ● 文件路径: %s%s\n", COLOR_UNLOAD,csvpath, C_RESET);
     printf("%s└───────────────────────────────────────────────────────────────┘%s\n", COLOR_UNLOAD, C_RESET);
     #else
     printf("\n%s▌ Restore Complete%s\n", C_BLUE2, C_RESET);
@@ -710,12 +710,12 @@ void infoPhysicalBlkHeader(char *filename,uint32 st_size,int flag)
     #ifdef CN
     if(flag == 0){
         printf("%s数据文件: %s%s\n",COLOR_UNLOAD,filename,C_RESET);
-        printf("%s数据文件大小: %ld bytes%s\n",COLOR_UNLOAD, st_size,C_RESET);
+        printf("%s数据文件大小: %u bytes%s\n",COLOR_UNLOAD, st_size,C_RESET);
         printf("%s物理块分布:%s\n",COLOR_UNLOAD,C_RESET);
     }
     else{
         printf("%sTOAST文件: %s%s\n",COLOR_UNLOAD, filename,C_RESET);
-        printf("%sTOAST文件大小: %ld bytes%s\n",COLOR_UNLOAD, st_size,C_RESET);
+        printf("%sTOAST文件大小: %u bytes%s\n",COLOR_UNLOAD, st_size,C_RESET);
         printf("%s物理块分布:\n%s",COLOR_UNLOAD,C_RESET);
     }
     #else
@@ -818,7 +818,7 @@ void infoDsIdxInfoHeader()
     #ifdef CN
     printf("\n%s▌ 开始执行索引获取%s\n", COLOR_SUCC, C_RESET);
     printf("%s┌─────────────────────────────────────────────────────────────────────────────────────────────────────┐%s\n", C_GREY2, C_RESET);
-    printf("%s ● 获取索引时会将未被drop的数据页排除在外\n", COLOR_WARNING,C_RESET);
+    printf("%s ● 获取索引时会将未被drop的数据页排除在外%s\n", COLOR_WARNING,C_RESET);
     printf("%s└─────────────────────────────────────────────────────────────────────────────────────────────────────┘%s\n", C_GREY2, C_RESET);
     #else
     printf("\n%s▌ Starting index retrieval%s\n", COLOR_SUCC, C_RESET);
@@ -895,7 +895,7 @@ typedef uint64 XLogRecPtr;
 void ErrBlkNotFound(int blk,XLogRecPtr lsn)
 {
     #ifdef CN
-    printf("%s\n位置: %s%d%s %s未找到数据块 %s%d%s %s请扩大WAL日志的搜索范围或搜索时间%s\n",COLOR_ERROR,COLOR_UNLOAD,lsn,C_RESET,COLOR_ERROR,COLOR_UNLOAD,blk,C_RESET,COLOR_ERROR,C_RESET);
+    printf("%s\n位置: %s%d%s %s未找到数据块 %s%d%s %s请扩大WAL日志的搜索范围或搜索时间%s\n",COLOR_ERROR,COLOR_UNLOAD,(int)lsn,C_RESET,COLOR_ERROR,COLOR_UNLOAD,blk,C_RESET,COLOR_ERROR,C_RESET);
     #else
     printf("%s\nBlock %s%d%s %sNot Found, Please Increase WAL Range or Time Range%s\n",COLOR_ERROR,COLOR_UNLOAD,blk,C_RESET,COLOR_ERROR,C_RESET);
     #endif
